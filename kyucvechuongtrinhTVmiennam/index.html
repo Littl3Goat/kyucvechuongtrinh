@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ký Ức Truyền Hình Miền Nam | Những Chương Trình Vàng Son Một Thời</title>
+  <link rel="stylesheet" href="styles/shared.css" />
+  <style>
+    body {
+      background: radial-gradient(circle at 20% 10%, #2a1d17 0%, #141115 55%, #0c0b0e 100%);
+      color: #f6efe6;
+    }
+
+    /* Hero Retro TV Frame */
+    .hero {
+      padding: clamp(2.5rem, 5.5vw, 4.2rem) 0 3rem;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.32;
+      padding: 0.14em 0;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff7ed 15%, #fcd34d 55%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      max-width: 740px;
+      margin: 0 auto 2.5rem;
+      color: #e2d9cf;
+      font-size: clamp(1rem, 1.45vw, 1.12rem);
+    }
+
+    /* Vintage TV Console Showcase */
+    .tv-console {
+      max-width: 920px;
+      margin: 0 auto 3.5rem;
+      background: linear-gradient(145deg, #432818, #2b1810);
+      padding: clamp(1rem, 2.5vw, 1.75rem);
+      border-radius: 26px;
+      border: 3px solid #6f4528;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), inset 0 2px 10px rgba(255, 220, 180, 0.12);
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .tv-screen {
+      background: #090d16;
+      border-radius: 18px;
+      border: 6px solid #111;
+      padding: 2rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 310px;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .tv-screen-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.38;
+      transition: opacity 0.3s ease;
+    }
+
+    .tv-screen-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(10, 12, 18, 0.45) 0%, rgba(9, 13, 22, 0.88) 100%);
+    }
+
+    .tv-screen-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tv-screen-osd {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      z-index: 3;
+      font-family: var(--font-mono);
+      color: #4ade80;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+    }
+
+    .tv-screen-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      color: #fef3c7;
+      margin-bottom: 0.6rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .tv-screen-sub {
+      color: #f1f5f9;
+      font-size: 0.98rem;
+      max-width: 500px;
+      margin-bottom: 1.35rem;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .tv-screen-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      background: #fbbf24;
+      color: #111827;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tv-screen-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(251, 191, 36, 0.35);
+    }
+
+    .tv-side-panel {
+      background: #1d120c;
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #5c3a21;
+    }
+
+    .tv-dial-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d6bfa9;
+      margin-bottom: 0.6rem;
+    }
+
+    .tv-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .tv-preview-btn {
+      background: #2f1f16;
+      border: 1px solid #6b4730;
+      color: #f3e8dc;
+      padding: 0.58rem 0.7rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .tv-preview-btn:hover,
+    .tv-preview-btn.active {
+      background: #f59e0b;
+      color: #111;
+      border-color: #fbbf24;
+    }
+
+    .tv-speaker {
+      height: 36px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        0deg,
+        #0f0906,
+        #0f0906 3px,
+        #3a2519 3px,
+        #3a2519 6px
+      );
+      opacity: 0.85;
+    }
+
+    /* 3 Channel Cards with Iconic Artworks */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-heading h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      color: #fef3c7;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-heading p {
+      color: #c9bfb5;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .channel-card {
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .channel-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .channel-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .channel-body {
+      padding: 1.55rem 1.65rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .card-ch1 {
+      background: linear-gradient(155deg, #4c1d95 0%, #7e1d4a 100%);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      box-shadow: 0 18px 36px rgba(126, 29, 74, 0.35);
+    }
+
+    .card-ch2 {
+      background: linear-gradient(155deg, #14532d 0%, #92400e 100%);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      box-shadow: 0 18px 36px rgba(20, 83, 45, 0.35);
+    }
+
+    .card-ch3 {
+      background: linear-gradient(155deg, #0f172a 0%, #3b2a09 100%);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 18px 36px rgba(202, 138, 4, 0.25);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.38);
+      color: #fde68a;
+      margin-bottom: 0.85rem;
+      width: fit-content;
+    }
+
+    .channel-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      margin-bottom: 0.35rem;
+      color: #fff;
+    }
+
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    .channel-card p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 1.35rem;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #fde047;
+    }
+
+    /* Timeline Band */
+    .timeline-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .timeline-item {
+      padding: 1.15rem;
+      border-left: 3px solid #fbbf24;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .tv-console {
+        grid-template-columns: 1fr;
+      }
+      .channels-grid,
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="tv-nav">
+    <a href="index.html" class="tv-brand">
+      <span class="tv-brand-badge">HTV7 RETRO</span>
+      <span>Ký Ức Truyền Hình Miền Nam</span>
+    </a>
+    <div class="tv-channels">
+      <a href="index.html" class="tv-channel-link active">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        Trang Chủ
+      </a>
+      <a href="chuyen-ngay-xua.html" class="tv-channel-link">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Kênh 1: Chuyện Ngày Xưa
+      </a>
+      <a href="vuot-len-chinh-minh.html" class="tv-channel-link">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+        Kênh 2: Vượt Lên Chính Mình
+      </a>
+      <a href="rong-vang.html" class="tv-channel-link">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        Kênh 3: Rồng Vàng
+      </a>
+    </div>
+    <div class="tv-controls">
+      <button id="crtToggleBtn" class="crt-toggle" title="Bật/tắt hiệu ứng màn hình TV cũ">CRT: BẬT</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-eyebrow">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        Chuyên Đề Thuyết Trình Ký Ức TV
+      </span>
+      <h1>Những Chương Trình Miền Nam<br />Vàng Son Một Thời</h1>
+      <p class="hero-desc">
+        Trước khi smartphone và mạng xã hội lên ngôi, chiếc TV màn hình lồi là nơi cả gia đình miền Nam quây quần mỗi tối.
+        Website này lưu giữ ký ức về <strong>3 chương trình huyền thoại trên sóng HTV7</strong> nay đã ngừng phát sóng — đại diện cho 3 sắc màu: <em>Cổ tích sân khấu, Nhân văn đời thường và Đấu trí tri thức</em>.
+      </p>
+
+      <div class="tv-console" aria-label="Mô phỏng TV chọn kênh">
+        <div class="tv-screen">
+          <img src="assets/images/hero-retro-tv.png" alt="Không gian xem TV hoài niệm miền Nam" class="tv-screen-bg" id="tvBgImg" />
+          <div class="tv-screen-overlay"></div>
+          <div class="tv-screen-osd" id="tvOsd">CH 00 • KÝ ỨC HTV7</div>
+          <div class="tv-screen-content">
+            <h2 class="tv-screen-title" id="tvTitle">Bật TV Về Lại Thập Niên 2000</h2>
+            <p class="tv-screen-sub" id="tvSub">
+              Chọn một kênh ở bảng điều khiển bên phải để xem trước không khí từng chương trình huyền thoại của truyền hình miền Nam.
+            </p>
+            <a href="chuyen-ngay-xua.html" class="tv-screen-cta" id="tvCta">
+              Khám Phá Kênh 1
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="tv-side-panel">
+          <div>
+            <div class="tv-dial-label">Chuyển Kênh Nhanh</div>
+            <div class="tv-btn-list">
+              <button class="tv-preview-btn active" data-ch="0">CH 00 • Tổng Quan HTV7</button>
+              <button class="tv-preview-btn" data-ch="1">CH 01 • Chuyện Ngày Xưa</button>
+              <button class="tv-preview-btn" data-ch="2">CH 02 • Vượt Lên Chính Mình</button>
+              <button class="tv-preview-btn" data-ch="3">CH 03 • Rồng Vàng</button>
+            </div>
+          </div>
+          <div class="tv-speaker" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Chọn Một Kênh Ký Ức Để Khám Phá</h2>
+        <p>Mỗi trang được thiết kế theo đúng linh hồn, màu sắc, hình ảnh biểu tượng và tư liệu video của chương trình đó.</p>
+      </div>
+
+      <div class="channels-grid">
+        <a href="chuyen-ngay-xua.html" class="channel-card card-ch1">
+          <img src="assets/images/chuyen-ngay-xua.png" alt="Sân khấu cổ tích Chuyện Ngày Xưa" class="channel-thumb" />
+          <div class="channel-body">
+            <div>
+              <span class="card-tag">KÊNH 01 • KỊCH NGHỆ &amp; CỔ TÍCH</span>
+              <h3>Chuyện Ngày Xưa</h3>
+              <div class="card-meta">HTV7 &amp; IDECAF • 2000 – 2005</div>
+              <p>
+                Nhóm Líu Lo cùng Thành Lộc, Thanh Thủy, Bạch Long, Đình Toàn, Hoàng Trinh kể chuyện cổ tích bằng tiếng cười và những bài học nhân ái.
+              </p>
+            </div>
+            <span class="card-action">
+              Khám phá sân khấu cổ tích
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="vuot-len-chinh-minh.html" class="channel-card card-ch2">
+          <img src="assets/images/vuot-len-chinh-minh.png" alt="Miền quê sông nước Vượt Lên Chính Mình" class="channel-thumb" />
+          <div class="channel-body">
+            <div>
+              <span class="card-tag">KÊNH 02 • THỰC TẾ &amp; NHÂN VĂN</span>
+              <h3>Vượt Lên Chính Mình</h3>
+              <div class="card-meta">HTV7 &amp; Lasta • 2005 – 2018</div>
+              <p>
+                Hành trình MC Quyền Linh mang dép tổ ong về khắp miền Tây giúp bà con nghèo vượt thử thách 1 phút 30 giây để xóa nợ và cấp vốn.
+              </p>
+            </div>
+            <span class="card-action">
+              Thử bấm đồng hồ 01:30
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="rong-vang.html" class="channel-card card-ch3">
+          <img src="assets/images/rong-vang.png" alt="Logo chương trình Rồng Vàng" class="channel-thumb" style="object-fit: contain; background: #fff; padding: 0.5rem;" />
+          <div class="channel-body">
+            <div>
+              <span class="card-tag">KÊNH 03 • GAMESHOW TRI THỨC</span>
+              <h3>Rồng Vàng</h3>
+              <div class="card-meta">HTV7 • 2003 – 2007</div>
+              <p>
+                Ánh đèn rọi ghế nóng, tiếng nhạc dồn dập và câu hỏi cân não của cố NSƯT Nguyễn Chánh Tín: “Bạn có chắc chắn với câu trả lời của mình không?”
+              </p>
+            </div>
+            <span class="card-action">
+              Ngồi thử ghế nóng Rồng Vàng
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="timeline-box">
+      <div class="section-heading" style="margin-bottom: 0.5rem;">
+        <h2>Dòng Thời Gian Kỷ Nguyên Vàng HTV7</h2>
+        <p>Giai đoạn 2000–2018 đánh dấu sự bùng nổ của truyền hình miền Nam trước khi nhường chỗ cho nền tảng số.</p>
+      </div>
+      <div class="timeline-grid">
+        <div class="timeline-item">
+          <div class="timeline-year">2000 – 2005</div>
+          <strong>Chuyện Ngày Xưa</strong>
+          <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.25rem;">
+            Đặt nền móng cho kịch thiếu nhi truyền hình và thương hiệu sân khấu <em>Ngày Xửa Ngày Xưa</em>.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2003 – 2007</div>
+          <strong>Rồng Vàng</strong>
+          <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.25rem;">
+            Tiên phong làn sóng gameshow kiến thức tại miền Nam, mở đường cho thời kỳ bùng nổ gameshow HTV7.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2005 – 2018</div>
+          <strong>Vượt Lên Chính Mình</strong>
+          <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.25rem;">
+            13 năm bền bỉ lan tỏa tình người miền Nam, trở thành biểu tượng truyền hình thực tế nhân văn.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-nav-links">
+      <a href="index.html">Trang Chủ</a>
+      <a href="chuyen-ngay-xua.html">Chuyện Ngày Xưa</a>
+      <a href="vuot-len-chinh-minh.html">Vượt Lên Chính Mình</a>
+      <a href="rong-vang.html">Rồng Vàng</a>
+    </div>
+    <div>Website thuyết trình chuyên đề Ký Ức Truyền Hình Miền Nam (HTV7).</div>
+  </footer>
+
+  <script src="scripts/shared.js"></script>
+  <script>
+    const channels = [
+      {
+        osd: 'CH 00 • KÝ ỨC HTV7',
+        title: 'Bật TV Về Lại Thập Niên 2000',
+        sub: 'Chọn một kênh ở bảng điều khiển bên phải để xem trước không khí từng chương trình huyền thoại của truyền hình miền Nam.',
+        href: 'chuyen-ngay-xua.html',
+        cta: 'Khám Phá Kênh 1',
+        img: 'assets/images/hero-retro-tv.png'
+      },
+      {
+        osd: 'CH 01 • HTV7',
+        title: 'Chuyện Ngày Xưa (2000–2005)',
+        sub: 'Thế giới cổ tích đầy màu sắc của Nhóm Líu Lo – tuổi thơ không thể nào quên của thế hệ 8x, 9x miền Nam.',
+        href: 'chuyen-ngay-xua.html',
+        cta: 'Mở Trang Chuyện Ngày Xưa',
+        img: 'assets/images/chuyen-ngay-xua.png'
+      },
+      {
+        osd: 'CH 02 • HTV7',
+        title: 'Vượt Lên Chính Mình (2005–2018)',
+        sub: 'Chiếc đồng hồ bấm giờ 1 phút 30 giây, đôi dép tổ ong của Quyền Linh và giọt nước mắt vỡ òa khi bà con được xóa nợ.',
+        href: 'vuot-len-chinh-minh.html',
+        cta: 'Mở Trang Vượt Lên Chính Mình',
+        img: 'assets/images/vuot-len-chinh-minh.png'
+      },
+      {
+        osd: 'CH 03 • HTV7',
+        title: 'Rồng Vàng (2003–2007)',
+        sub: '“Bạn có chắc chắn với câu trả lời của mình không?” – Gameshow trí tuệ huyền thoại trên ghế nóng HTV7.',
+        href: 'rong-vang.html',
+        cta: 'Mở Trang Rồng Vàng',
+        img: 'assets/images/rong-vang.png'
+      }
+    ];
+
+    const buttons = document.querySelectorAll('.tv-preview-btn');
+    const osd = document.getElementById('tvOsd');
+    const title = document.getElementById('tvTitle');
+    const sub = document.getElementById('tvSub');
+    const cta = document.getElementById('tvCta');
+    const bgImg = document.getElementById('tvBgImg');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.ch);
+        const ch = channels[idx];
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        osd.textContent = ch.osd;
+        title.textContent = ch.title;
+        sub.textContent = ch.sub;
+        cta.setAttribute('href', ch.href);
+        cta.childNodes[0].textContent = ch.cta + ' ';
+        bgImg.setAttribute('src', ch.img);
+        if (window.TVAudio) window.TVAudio.playClick();
+      });
+    });
+  </script>
+</body>
+</html>
