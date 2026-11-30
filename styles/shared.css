@@ -1,0 +1,331 @@
+/* Shared styles, Vietnamese typography & retro TV navigation for Ký Ức Truyền Hình Miền Nam */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Charm:wght@700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Philosopher:ital,wght@0,700;1,700&display=swap');
+
+:root {
+  --nav-height: 68px;
+  --font-sans: 'Lora', Georgia, serif;
+  --font-serif: 'Philosopher', Georgia, serif;
+  --font-script: 'Charm', 'Philosopher', serif;
+  --font-mono: 'Chakra Petch', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.72;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Ambient Particle Background Canvas */
+#bgParticles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main, .page-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Optional Retro CRT Scanline Overlay */
+body.crt-enabled::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.08) 3px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* Inline SVG Icon Utilities */
+.icon-svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 2;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+.icon-svg-lg {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  stroke-width: 1.85;
+  display: inline-block;
+}
+
+/* Top Channel Navigation Bar */
+.tv-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem clamp(1rem, 3vw, 2.2rem);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 16, 22, 0.88);
+  color: #f8f5f0;
+}
+
+.tv-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: inherit;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tv-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #e11d48, #f59e0b);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+}
+
+.tv-channels {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tv-channel-link {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.tv-channel-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tv-channel-link.active {
+  color: #111;
+  background: #fbbf24;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
+}
+
+.tv-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.crt-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.38rem 0.72rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.crt-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.crt-toggle.on {
+  border-color: #34d399;
+  color: #34d399;
+}
+
+/* Shared Container, Media & Video Components */
+.container {
+  width: min(1140px, 92vw);
+  margin: 0 auto;
+}
+
+.hero-banner-wrap {
+  max-width: 860px;
+  margin: 1.75rem auto 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+  background: #0a0a0c;
+}
+
+.hero-banner-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.video-section {
+  max-width: 860px;
+  margin: 0 auto 3.5rem;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+}
+
+.video-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.video-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(251, 191, 36, 0.35);
+  background: #000;
+}
+
+.video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-caption {
+  margin-top: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+.video-fallback-link {
+  color: #fde047;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dashed #fde047;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.video-fallback-link:hover {
+  opacity: 0.85;
+}
+
+.page-footer {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  font-size: 0.92rem;
+  opacity: 0.86;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.footer-nav-links a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: 2px;
+}
+
+.footer-nav-links a:hover {
+  opacity: 1;
+}
+
+/* Mobile Responsive Nav */
+@media (max-width: 920px) {
+  .tv-nav {
+    padding: 0.75rem 1rem;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .tv-channels {
+    justify-content: center;
+  }
+  .tv-channel-link {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.65rem;
+  }
+}
