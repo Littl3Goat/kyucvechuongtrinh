@@ -31,8 +31,48 @@
       });
     }
 
+    initMobileNav();
     initAmbientParticles();
   });
+
+  function initMobileNav() {
+    const nav = document.querySelector('.tv-nav');
+    const controls = document.querySelector('.tv-controls');
+    if (!nav || !controls) return;
+
+    const menuIcon = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+    const closeIcon = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.className = 'nav-menu-toggle';
+    toggleBtn.type = 'button';
+    toggleBtn.setAttribute('aria-label', 'Mở menu điều hướng');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.innerHTML = menuIcon;
+    controls.appendChild(toggleBtn);
+
+    function setMenu(open) {
+      nav.classList.toggle('menu-open', open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.innerHTML = open ? closeIcon : menuIcon;
+    }
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenu(!nav.classList.contains('menu-open'));
+      if (window.TVAudio) window.TVAudio.playClick();
+    });
+
+    nav.querySelectorAll('.tv-channel-link').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('menu-open') && !nav.contains(e.target)) {
+        setMenu(false);
+      }
+    });
+  }
 
   function initAmbientParticles() {
     const canvas = document.createElement('canvas');
